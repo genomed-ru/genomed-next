@@ -1,60 +1,51 @@
-import axios from 'axios';
 import { GetStaticProps } from "next";
 import Link from 'next/link';
+import { testsAPI } from '../../api/api';
+import { RecordsEntity } from '../../interfaces/page.interface';
+import { withLayout } from '../../layout/Layout';
 
-function Home({ tests }: HomeProps): JSX.Element {
+function Categories({ tests }: HomeProps): JSX.Element {
+
+    const newArr: string[] = [];
+    tests.forEach(function (entry) {
+        for (const key in entry) {
+            if (key === 'category') {
+                newArr.push(entry[key]);
+            }
+        }
+    });
+    const uniqCat: string[] = Array.from(new Set(newArr)).sort();  // уникальные категории из объекта всех тестов
 
     return (
         <>
             <h2>Категории</h2>
             <ul>
                 {
-                    tests && tests.map(t => (
-
-                        <div key={t.id}>
-                            <p><Link href={`categories/${t.category}`}><a>Категория: {t.category}</a></Link></p>
+                    uniqCat && uniqCat.map(с => (
+                        <div>
+                            <p><Link href={`categories/${с}`}><a>Категория: {с}</a></Link></p>
                         </div>
                     ))
                 }
             </ul>
-
         </>
     );
 }
 
-export default Home;
+export default withLayout(Categories);
 
 export const getStaticProps: GetStaticProps<HomeProps> = async () => {
 
-    const tests: RecordsEntity[] = await axios.get<RecordsAll>('https://test-shkola-genetiki.genomed.ru/products/read.php', {})
-        .then(response => {
-            return response.data.records;
-        });
-
+    const tests: RecordsEntity[] = await testsAPI.getTests();
     return {
         props: {
             tests
         }
     };
-
 };
 
-
 interface HomeProps extends Record<string, unknown> {
-    tests: RecordsEntity[] // массив тестов
+    tests: RecordsEntity[]
 }
 
-interface RecordsAll { // объект records, включающий в себя массив тестов
-    records: RecordsEntity[];
-}
-
-interface RecordsEntity { // один тест
-    id: string;
-    article: string;
-    category: string;
-    name: string;
-    short_description: string;
-    long_description: string;
-    price: string;
-}
 

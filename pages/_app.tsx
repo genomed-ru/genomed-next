@@ -3,6 +3,8 @@ import Head from 'next/head';
 import { AppProps } from 'next/dist/shared/lib/router/router';
 
 function MyApp({ Component, pageProps }: AppProps): JSX.Element {
+
+
   return (
     <>
       <Head>
@@ -17,3 +19,4 @@ function MyApp({ Component, pageProps }: AppProps): JSX.Element {
 }
 
 export default MyApp;
+
