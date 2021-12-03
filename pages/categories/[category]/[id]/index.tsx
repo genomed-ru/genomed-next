@@ -3,6 +3,7 @@ import React from 'react';
 import { ParsedUrlQuery } from 'querystring';
 import { RecordsEntity } from '../../../../interfaces/page.interface';
 import { testAPI, testsAPI } from '../../../../api/api';
+import { withLayout } from '../../../../layout/Layout';
 
 function Test({ test }: pageProps): JSX.Element {
 
@@ -23,7 +24,7 @@ function Test({ test }: pageProps): JSX.Element {
     );
 }
 
-export default Test;
+export default withLayout(Test);
 
 export const getStaticPaths: GetStaticPaths = async () => {
 

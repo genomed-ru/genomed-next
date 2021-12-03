@@ -4,6 +4,7 @@ import { ParsedUrlQuery } from 'querystring';
 import Link from 'next/link';
 import { RecordsEntity } from '../../../interfaces/page.interface';
 import { categoryAPI, testsAPI } from '../../../api/api';
+import { withLayout } from '../../../layout/Layout';
 
 function Category({ tests, category }: pageProps): JSX.Element {
 
@@ -28,7 +29,7 @@ function Category({ tests, category }: pageProps): JSX.Element {
     );
 }
 
-export default Category;
+export default withLayout(Category);
 
 export const getStaticPaths: GetStaticPaths = async () => {
 

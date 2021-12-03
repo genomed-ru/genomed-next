@@ -1,27 +1,37 @@
 import { GetStaticProps } from "next";
 import Link from 'next/link';
+import { useEffect, useState } from "react";
 import { testsAPI } from '../../api/api';
 import { RecordsEntity } from '../../interfaces/page.interface';
 import { withLayout } from '../../layout/Layout';
 
 function Categories({ tests }: HomeProps): JSX.Element {
 
-    const newArr: string[] = [];
-    tests.forEach(function (entry) {
-        for (const key in entry) {
-            if (key === 'category') {
-                newArr.push(entry[key]);
+    const [categories, setCategories] = useState<string[]>([]);
+
+    useEffect(() => {
+        setCategories(uniqCat(tests));
+    }, [tests]);
+
+    const uniqCat = (tests: RecordsEntity[]) => {
+        const newArr: string[] = [];
+        tests.forEach(function (entry) {
+            for (const key in entry) {
+                if (key === 'category') {
+                    newArr.push(entry[key]);
+                }
             }
-        }
-    });
-    const uniqCat: string[] = Array.from(new Set(newArr)).sort();  // уникальные категории из объекта всех тестов
+        });
+        const uniqCat: string[] = Array.from(new Set(newArr)).sort();
+        return uniqCat;
+    };
 
     return (
         <>
             <h2>Категории</h2>
             <ul>
                 {
-                    uniqCat && uniqCat.map(с => (
+                    categories && categories.map(с => (
                         <div>
                             <p><Link href={`categories/${с}`}><a>Категория: {с}</a></Link></p>
                         </div>
